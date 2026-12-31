@@ -2,47 +2,286 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cheersy: Group Night Out</title>
-  <meta name="description" content="Cheersy keeps your crew's nights together. Post photos and videos, count the moments that matter, and wake up to a recap and medals.">
+  <meta name="description" content="Your crew’s nights, together. Get Cheersy on the App Store.">
+  <meta name="theme-color" content="#FF5B2E">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mldluka.github.io/cheersy/">
+  <meta property="og:title" content="Cheersy: Group Night Out">
+  <meta property="og:description" content="Your crew’s nights, together. Get it on the App Store.">
+  <meta property="og:image" content="https://mldluka.github.io/cheersy/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <!-- Everything is inline so the page needs only one request. -->
+  <style>
+    :root {
+      --brand: #FF5B2E;
+      --ink: #0A0A0B;
+      --paper: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    html { background: var(--brand); -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      color: var(--ink);
+      font: 500 17px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* The app icon as one of the app's white-edged stickers. */
+    .icon {
+      width: clamp(132px, 24vh, 188px);
+      height: auto;
+      aspect-ratio: 1;
+      display: block;
+      border: 9px solid var(--paper);
+      border-radius: 27%;
+      background: var(--brand);
+      transform: rotate(-5deg);
+      box-shadow: 0 10px 24px rgba(70, 14, 0, .24);
+    }
+
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink .32s ease-in-out .9s 2; }
+    @keyframes blink { 50% { transform: scaleY(.08); } }
+
+    h1 {
+      margin: 26px 0 2px;
+      font-size: clamp(52px, 16vw, 68px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .tagline { margin: 6px 0 34px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+
+    .button {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .12s ease-out;
+    }
+    .button:active { transform: scale(.97); }
+    .button.big { min-height: 72px; font-size: 25px; font-weight: 800; letter-spacing: -.01em; }
+    .button.outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink); }
+
+    .stores { width: 100%; display: grid; gap: 12px; }
+
+    .help {
+      appearance: none;
+      margin-top: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    footer { padding-top: 20px; text-align: center; font-size: 15px; }
+    footer p { margin: 0; }
+    footer a { display: inline-block; padding: 10px; color: inherit; }
+
+    :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+    /* The dialog fills the screen so the arrow can sit in the top-right corner, by the three dots. */
+    dialog {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      overflow: hidden;
+    }
+    dialog::backdrop { background: rgba(10, 10, 11, .72); animation: fade .25s ease-out; }
+
+    .arrow {
+      position: absolute;
+      top: max(8px, env(safe-area-inset-top));
+      right: 10px;
+      width: 112px;
+      height: auto;
+      fill: none;
+      stroke: var(--paper);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      animation: nudge 1.1s ease-in-out .35s infinite alternate;
+    }
+
+    .card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 480px;
+      max-height: calc(100% - 130px);
+      overflow-y: auto;
+      margin: 0 auto;
+      padding: 28px 24px max(24px, env(safe-area-inset-bottom));
+      border-radius: 32px 32px 0 0;
+      background: var(--paper);
+      animation: rise .38s cubic-bezier(.2, .9, .25, 1);
+    }
+    .card h2 { margin: 0 52px 8px 0; font-size: 27px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+    .card p { margin: 0 0 22px; font-size: 18px; }
+    .card .button + .button { margin-top: 12px; }
+    .card :focus-visible { outline-color: var(--brand); }
+    .card h2:focus { outline: none; }
+
+    .close {
+      appearance: none;
+      position: absolute;
+      top: 20px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      padding: 13px;
+      border: 0;
+      border-radius: 50%;
+      background: #EFEFF1;
+      cursor: pointer;
+    }
+    .close svg { display: block; width: 18px; height: 18px; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+
+    .card .status { margin: 14px 0 0; font-size: 16px; text-align: center; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+    .status:empty { display: none; }
+
+    @keyframes rise { from { transform: translateY(100%); } }
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes nudge { to { transform: translate(5px, -5px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::backdrop { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
   <main>
-    <img class="icon" src="icon.svg" alt="Cheersy app icon">
-    <h1>Your crew's nights, together</h1>
-    <p class="lead">Cheersy is a private feed for your friend group's nights out. Everyone posts photos and videos, counts the moments that matter, and wakes up to a recap and medals.</p>
+    <svg class="icon" viewBox="0 0 1024 1024" role="img" aria-label="Cheersy app icon"><g transform="translate(512 512) scale(1.1) translate(-512 -501)"><ellipse class="eye" cx="368" cy="290" rx="64" ry="86" fill="#0A0A0B"/><path d="M572 318Q656 222 740 318" fill="none" stroke="#0A0A0B" stroke-width="62" stroke-linecap="round"/><path d="M222 470H802A290 290 0 0 1 222 470Z" fill="#0A0A0B" stroke="#0A0A0B" stroke-width="76" stroke-linejoin="round"/></g></svg>
+    <h1>Cheersy</h1>
+    <p class="tagline">Your crew’s nights, together</p>
 
-    <span class="button">Coming soon to the App Store</span>
-    <p class="note">For iPhone. 18+.</p>
-
-    <div class="cards">
-      <div class="card">
-        <strong>Count what matters</strong>
-        <p>Dances, taxis, rejections or anything your group picks. Totals update live.</p>
-      </div>
-      <div class="card">
-        <strong>Share the night</strong>
-        <p>Post photos and videos to your group's feed and see where they were taken on the map.</p>
-      </div>
-      <div class="card">
-        <strong>Morning recap and medals</strong>
-        <p>The next morning everyone gets a recap of the night and the medals people earned.</p>
-      </div>
-      <div class="card">
-        <strong>Friends join free</strong>
-        <p>Start a group with Cheersy Pro and invite your friends with a link. Joining is free.</p>
-      </div>
+    <div class="stores">
+      <a class="button big" id="app-store" href="https://apps.apple.com/app/id6844287566">App Store</a>
+      <!-- Cheersy isn't on Google Play yet. When it is, put the link in href and delete the word "hidden". -->
+      <a class="button big outline" id="google-play" href="" hidden>Google Play</a>
     </div>
 
-    <p>Be kind to each other. Read the <a href="terms.html">community rules</a>.</p>
-
-    <footer>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:cheersy.app@icloud.com?subject=Cheersy">Contact</a>
-    </footer>
+    <button class="help" id="help" type="button" aria-haspopup="dialog">App Store not opening?</button>
   </main>
+
+  <footer>
+    <p>For iPhone. 18+.</p>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="mailto:cheersy.app@icloud.com?subject=Cheersy">Contact</a>
+  </footer>
+
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <svg class="arrow" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 108C20 62 52 28 104 16M70 10l36 5-15 33"/></svg>
+    <div class="card">
+      <h2 id="sheet-title" tabindex="-1" autofocus>Open in your browser</h2>
+      <button class="close" id="close" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+      <p>Tap the three dots in the top-right corner, then choose Open in browser</p>
+      <a class="button" id="safari" href="open.html">Try opening Safari again</a>
+      <button class="button outline" id="copy" type="button">Copy App Store link</button>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var get = function (id) { return document.getElementById(id); };
+      var sheet = get('sheet'), copy = get('copy'), status = get('status');
+      var storeLink = get('app-store').href;
+
+      // open.html uses an instagram:// address that only makes sense on iPhone (iPads can say "Macintosh").
+      var isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      if (!isApple) get('safari').href = storeLink;
+
+      get('help').onclick = function () {
+        status.textContent = '';
+        copy.textContent = 'Copy App Store link';
+        sheet.showModal();
+      };
+      get('close').onclick = function () { sheet.close(); };
+      sheet.onclick = function (e) { if (e.target === sheet) sheet.close(); };
+
+      // In-app browsers often block the modern clipboard, so fall back to the old way of copying.
+      function oldCopy() {
+        var box = document.createElement('textarea');
+        box.value = storeLink;
+        box.readOnly = true;
+        box.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+        sheet.appendChild(box);
+        box.select();
+        box.setSelectionRange(0, storeLink.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        box.remove();
+        copy.focus({ preventScroll: true });
+        return ok;
+      }
+      function report(ok) {
+        copy.textContent = ok ? 'Copied' : 'Copy App Store link';
+        status.textContent = ok ? 'Now paste it into your browser.' : 'Press and hold to copy: ' + storeLink;
+      }
+      copy.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(storeLink).then(function () { report(true); }, function () { report(oldCopy()); });
+        } else {
+          report(oldCopy());
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
