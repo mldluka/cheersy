@@ -5,76 +5,126 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cheersy: Group Night Out</title>
   <meta name="description" content="Your crew’s nights, together. Get Cheersy on the App Store.">
-  <meta name="theme-color" content="#FF5B2E">
+  <meta name="theme-color" content="#0B0706">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trycheersy.com/">
   <meta property="og:title" content="Cheersy: Group Night Out">
   <meta property="og:description" content="Your crew’s nights, together. Get it on the App Store.">
-  <meta property="og:image" content="https://trycheersy.com/preview.png">
+  <meta property="og:image" content="https://trycheersy.com/preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <!-- Styles, icon and script are inline so the page loads fast; the badge is the only other file. -->
+  <link rel="preload" as="image" href="night.webp" type="image/webp" fetchpriority="high">
+  <!-- Styles, icon and script are inline so the page loads fast; the photo and the badge are the only other files. -->
   <style>
+    /* Same look as the App Store page: a night photo fading to dark, white type, one orange italic line. */
     :root {
       --brand: #FF5B2E;
-      --ink: #0A0A0B;
-      --paper: #FFFFFF;
+      --night: #0B0706;
+      --surface: #1B1715;
+      --raised: #2E2826;
+      --paper: #FFF6EC;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
 
-    html { background: var(--brand); -webkit-text-size-adjust: 100%; }
+    html { background: var(--night); -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
+      color: var(--paper);
+      font: 500 17px/1.45 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      padding: 24px max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-      color: var(--ink);
-      font: 500 17px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      justify-content: flex-end;
+      padding: 190px max(24px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+      text-align: center;
+      background: var(--night);
     }
 
-    main {
-      flex: 1;
+    /* The tiny blurred copy shows until the real photo has loaded. */
+    .photo {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: 74%;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 82%, transparent 98%);
+      mask-image: linear-gradient(#000 82%, transparent 98%);
+      background: url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBACdASoSACAAPxF0s1EsJqSiqA1RgCIJYgCdMxgBeLyLo/9tgP4h6gwwzvirIAD+fdv/p7ZHJHOcMLVF/uxOfrOIPyRqwgz+GtnbNDZRWBb545dO4zBHZ02qOdEb54NXyYEQAZU16oB+Q/BW7EGPm+WQAS1xDQ90N/G7QXkB02bWkNFKFKiHaa0r0SgbhHi3cKnDQAA=) 50% 22% / cover;
+    }
+    .photo img {
+      display: block;
       width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      animation: settle 1.6s cubic-bezier(.2, .7, .2, 1);
+    }
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(11, 7, 6, .5), rgba(11, 7, 6, 0) 22%, rgba(11, 7, 6, 0) 40%, rgba(11, 7, 6, .62) 66%, rgba(11, 7, 6, .92) 86%, var(--night));
+    }
+
+    /* A warm glow behind the App Store badge. */
+    main { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+    main::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      bottom: -130px;
+      width: 620px;
+      height: 420px;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(255, 91, 46, .78), rgba(255, 91, 46, .3) 48%, rgba(255, 91, 46, 0));
+      pointer-events: none;
+    }
+
+    .name {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      gap: 11px;
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.045em;
     }
+    .icon { width: 46px; height: 46px; border-radius: 24%; background: var(--brand); }
 
-    /* The app icon as one of the app's white-edged stickers. */
-    .icon {
-      width: clamp(132px, 24vh, 188px);
-      height: auto;
-      aspect-ratio: 1;
-      display: block;
-      border: 9px solid var(--paper);
-      border-radius: 27%;
-      background: var(--brand);
-      transform: rotate(-5deg);
-      box-shadow: 0 10px 24px rgba(70, 14, 0, .24);
-    }
-
-    .eye { transform-box: fill-box; transform-origin: center; animation: blink .32s ease-in-out .9s 2; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink .32s ease-in-out 1.2s 2; }
     @keyframes blink { 50% { transform: scaleY(.08); } }
 
-    h1 {
-      margin: 26px 0 2px;
-      font-size: clamp(52px, 16vw, 68px);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.035em;
+    .tagline {
+      margin: 18px 0 28px;
+      font-size: clamp(33px, 10.7vw, 46px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      white-space: nowrap;
     }
-
-    .tagline { margin: 6px 0 34px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .tagline em {
+      display: block;
+      color: var(--brand);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1em;
+      font-weight: 700;
+      letter-spacing: -.045em;
+    }
 
     .button {
       appearance: none;
@@ -82,30 +132,30 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 56px;
+      min-height: 58px;
       padding: 12px 24px;
       border: 0;
       border-radius: 999px;
-      background: var(--ink);
-      color: var(--paper);
+      background: #FFF;
+      color: #0A0A0B;
       font: inherit;
       font-size: 18px;
       font-weight: 700;
+      letter-spacing: -.01em;
       text-decoration: none;
       cursor: pointer;
       transition: transform .12s ease-out;
     }
     .button:active { transform: scale(.97); }
-    .button.big { min-height: 72px; font-size: 25px; font-weight: 800; letter-spacing: -.01em; }
-    .button.outline { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink); }
+    .button.quiet { background: var(--raised); color: #FFF; }
 
-    .stores { width: 100%; display: grid; justify-items: center; gap: 20px; }
+    .stores { display: grid; justify-items: center; gap: 20px; }
     .badge { display: block; border-radius: 13px; }
     .badge img { display: block; width: 240px; height: auto; }
 
     .help {
       appearance: none;
-      margin-top: 14px;
+      margin-top: 20px;
       min-height: 44px;
       padding: 8px 12px;
       border: 0;
@@ -115,15 +165,45 @@
       font-size: 16px;
       font-weight: 600;
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
       cursor: pointer;
     }
 
-    footer { padding-top: 20px; text-align: center; font-size: 15px; }
-    footer p { margin: 0; }
-    footer a { display: inline-block; padding: 10px; color: inherit; }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding-top: 18px;
+      font-size: 14px;
+      color: rgba(255, 246, 236, .68);
+    }
+    footer span { padding: 12px 8px; }
+    footer a { padding: 12px 8px; color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--paper); }
 
-    :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+    @media (max-width: 350px) { footer { margin: 0 -14px; font-size: 13px; } footer span, footer a { padding: 12px 6px; } }
+
+    :focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+
+    /* Small iPhones: lift the friends up and fade the photo sooner, so the text stays easy to read. */
+    @media (max-height: 640px) {
+      .page { padding-top: 150px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+      .photo { height: 66%; }
+      .photo, .photo img { background-position: 50% 42%; object-position: 50% 42%; }
+      .photo::after { background: linear-gradient(rgba(11, 7, 6, .35), rgba(11, 7, 6, 0) 18%, rgba(11, 7, 6, .1) 28%, rgba(11, 7, 6, .82) 56%, var(--night) 92%); }
+      .tagline { margin: 12px 0 22px; }
+      .help { margin-top: 12px; }
+      footer { padding-top: 2px; }
+    }
+
+    /* On a computer the page becomes a phone-sized card. */
+    @media (min-width: 700px) and (min-height: 600px) {
+      body { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: radial-gradient(60% 70% at 50% 60%, rgba(255, 91, 46, .28), rgba(255, 91, 46, 0)) var(--night); }
+      .page { width: 440px; min-height: min(860px, calc(100vh - 48px)); border-radius: 44px; box-shadow: 0 0 0 1px rgba(255, 246, 236, .12), 0 30px 80px rgba(0, 0, 0, .6); }
+      .tagline { font-size: 46px; }
+    }
 
     /* The dialog fills the screen so the arrow can sit in the top-right corner, by the three dots. */
     dialog {
@@ -137,10 +217,10 @@
       padding: 0;
       border: 0;
       background: none;
-      color: var(--ink);
+      color: #FFF;
       overflow: hidden;
     }
-    dialog::backdrop { background: rgba(10, 10, 11, .72); animation: fade .25s ease-out; }
+    dialog::backdrop { background: rgba(11, 7, 6, .78); animation: fade .25s ease-out; }
 
     .arrow {
       position: absolute;
@@ -149,7 +229,7 @@
       width: 112px;
       height: auto;
       fill: none;
-      stroke: var(--paper);
+      stroke: #FFF;
       stroke-width: 9;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -168,13 +248,12 @@
       margin: 0 auto;
       padding: 28px 24px max(24px, env(safe-area-inset-bottom));
       border-radius: 32px 32px 0 0;
-      background: var(--paper);
+      background: var(--surface);
       animation: rise .38s cubic-bezier(.2, .9, .25, 1);
     }
-    .card h2 { margin: 0 52px 8px 0; font-size: 27px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
-    .card p { margin: 0 0 22px; font-size: 18px; }
+    .card h2 { margin: 0 52px 8px 0; font-size: 27px; font-weight: 800; line-height: 1.15; letter-spacing: -.04em; }
+    .card p { margin: 0 0 24px; font-size: 18px; color: rgba(255, 255, 255, .78); }
     .card .button + .button { margin-top: 12px; }
-    .card :focus-visible { outline-color: var(--brand); }
     .card h2:focus { outline: none; }
 
     .close {
@@ -187,14 +266,15 @@
       padding: 13px;
       border: 0;
       border-radius: 50%;
-      background: #EFEFF1;
+      background: var(--raised);
       cursor: pointer;
     }
-    .close svg { display: block; width: 18px; height: 18px; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+    .close svg { display: block; width: 18px; height: 18px; stroke: #FFF; stroke-width: 3; stroke-linecap: round; }
 
     .card .status { margin: 14px 0 0; font-size: 16px; text-align: center; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
     .status:empty { display: none; }
 
+    @keyframes settle { from { transform: scale(1.06); } }
     @keyframes rise { from { transform: translateY(100%); } }
     @keyframes fade { from { opacity: 0; } }
     @keyframes nudge { to { transform: translate(5px, -5px); } }
@@ -205,27 +285,30 @@
   </style>
 </head>
 <body>
+  <div class="page">
+  <div class="photo"><img src="night.webp" width="960" height="1707" alt=""></div>
+
   <main>
-    <svg class="icon" viewBox="0 0 1024 1024" role="img" aria-label="Cheersy app icon"><g transform="translate(512 512) scale(1.1) translate(-512 -501)"><ellipse class="eye" cx="368" cy="290" rx="64" ry="86" fill="#0A0A0B"/><path d="M572 318Q656 222 740 318" fill="none" stroke="#0A0A0B" stroke-width="62" stroke-linecap="round"/><path d="M222 470H802A290 290 0 0 1 222 470Z" fill="#0A0A0B" stroke="#0A0A0B" stroke-width="76" stroke-linejoin="round"/></g></svg>
-    <h1>Cheersy</h1>
-    <p class="tagline">Your crew’s nights, together</p>
+    <h1 class="name"><svg class="icon" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(512 512) scale(1.1) translate(-512 -501)"><ellipse class="eye" cx="368" cy="290" rx="64" ry="86" fill="#0A0A0B"/><path d="M572 318Q656 222 740 318" fill="none" stroke="#0A0A0B" stroke-width="62" stroke-linecap="round"/><path d="M222 470H802A290 290 0 0 1 222 470Z" fill="#0A0A0B" stroke="#0A0A0B" stroke-width="76" stroke-linejoin="round"/></g></svg>Cheersy</h1>
+    <p class="tagline">Your crew’s nights, <em>together.</em></p>
 
     <div class="stores">
       <!-- Apple's official badge. Their rules: don't change, tilt or animate it, and keep 20px clear around it. -->
       <a class="badge" id="app-store" href="https://apps.apple.com/app/id6844287566"><img src="app-store-badge.svg" width="240" height="80" alt="Download on the App Store"></a>
       <!-- Cheersy isn't on Google Play yet. When it is, put the link in href, delete the word "hidden", and use Google's own badge. -->
-      <a class="button big outline" id="google-play" href="" hidden>Google Play</a>
+      <a class="button" id="google-play" href="" hidden>Google Play</a>
     </div>
 
     <button class="help" id="help" type="button" aria-haspopup="dialog">App Store not opening?</button>
   </main>
 
   <footer>
-    <p>For iPhone. 18+.</p>
+    <span>For iPhone. 18+.</span>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="mailto:cheersy.app@icloud.com?subject=Cheersy">Contact</a>
   </footer>
+  </div>
 
   <dialog id="sheet" aria-labelledby="sheet-title">
     <svg class="arrow" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 108C20 62 52 28 104 16M70 10l36 5-15 33"/></svg>
@@ -234,7 +317,7 @@
       <button class="close" id="close" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
       <p>Tap the three dots in the top-right corner, then choose Open in browser</p>
       <a class="button" id="safari" href="open.html">Try opening Safari again</a>
-      <button class="button outline" id="copy" type="button">Copy App Store link</button>
+      <button class="button quiet" id="copy" type="button">Copy App Store link</button>
       <p class="status" id="status" role="status"></p>
     </div>
   </dialog>
